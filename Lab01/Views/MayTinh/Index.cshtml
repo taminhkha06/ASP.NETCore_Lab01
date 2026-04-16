@@ -1,0 +1,110 @@
+﻿@model MayTinhModel
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        width: 100%;
+        padding: 8px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+    .result {
+        margin-top: 15px;
+        padding: 10px;
+        background: #d1ecf1;
+        border-left: 5px solid #0c5460;
+        color: #0c5460;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 12px;
+        color: #777;
+    }
+</style>
+
+<div class="container">
+    <h2>TÍNH TOÁN ĐƠN GIẢN</h2>
+
+    <form asp-action="XuLy" method="post">
+        <div class="form-group">
+            <label>Nhập số thứ 1</label>
+            <input asp-for="So1" />
+        </div>
+
+        <div class="form-group">
+            <label>Nhập số thứ 2</label>
+            <input asp-for="So2" />
+        </div>
+
+        <div class="form-group">
+            <label>Chọn phép tính</label>
+            <select asp-for="PhepTinh">
+                <option value="+">Cộng</option>
+                <option value="-">Trừ</option>
+                <option value="*">Nhân</option>
+                <option value="/">Chia</option>
+            </select>
+        </div>
+
+        <button type="submit">Tính</button>
+    </form>
+
+    @if (ViewBag.KQ != null)
+    {
+        <div class="result">
+            Kết quả: @ViewBag.KQ
+        </div>
+    }
+
+    <footer>
+        © 2024 - Phát triển bởi TMK
+    </footer>
+</div>
